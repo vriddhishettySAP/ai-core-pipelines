@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: hello-world-vs-dec # Executable ID (max length 64 lowercase-hyphen-separated), please modify this to any value if you are not the only user of your SAP AI Core instance. Example: `first-pipeline-1234`
+  annotations:
+    scenarios.ai.sap.com/description: "03 Hello World - Tutorial"
+    scenarios.ai.sap.com/name: "03 Hello World - Tutorial"
+    executables.ai.sap.com/description: "03 Greets the user"
+    executables.ai.sap.com/name: "03 Hello World Pipeline"
+  labels:
+    scenarios.ai.sap.com/id: "tutorial-hello-world"
+    ai.sap.com/version: "1.0"
+spec:
+  entrypoint: mypipeline
+  templates:
+  - name: mypipeline
+    steps:
+    - - name: greet
+        template: greeter
+
+  - name: greeter
+    container:
+      image: docker.io/python:latest
+      command:
+        - python3
+        - '-c'
+      args:
+       - |
+        print("Hello from SAP AI Core")
