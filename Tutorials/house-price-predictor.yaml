@@ -9,10 +9,10 @@ metadata:
     executables.ai.sap.com/name: "House Price with Sklearn Dec"
   labels:
     scenarios.ai.sap.com/id: "house-price-tutorial-dec"
-    ai.sap.com/version: "1.0"
+    ai.sap.com/version: "1.0.0"
 spec:
   imagePullSecrets:
-    - name: credstutorialrepo # your docker registry secret
+    - name: vs-docker-registry # your docker registry secret
   entrypoint: mypipeline
   templates:
   - name: mypipeline
