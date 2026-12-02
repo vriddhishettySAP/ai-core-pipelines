@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: house-price-predictor-pipeline-dec # executable id, must be unique across all your workflows (YAML files), please modify this to any value (e.g. code-pipeline-12345) if you are not the only user of your SAP AI Core instance.
+  annotations:
+    scenarios.ai.sap.com/description: "AI Core Tutorial - House Price Predictor"
+    scenarios.ai.sap.com/name: "Tutorial - House Price"
+    executables.ai.sap.com/description: "Train a house price model"
+    executables.ai.sap.com/name: "House Price with Sklearn Dec"
+  labels:
+    scenarios.ai.sap.com/id: "house-price-tutorial-dec"
+    ai.sap.com/version: "1.0"
+spec:
+  imagePullSecrets:
+    - name: credstutorialrepo # your docker registry secret
+  entrypoint: mypipeline
+  templates:
+  - name: mypipeline
+    steps:
+    - - name: mypredictor
+        template: mycodeblock1
+
+  - name: mycodeblock1
+    container:
+      image: docker.io/vriddhishetty19/tutorial-house-price:01 # Your docker image name
+      command: ["/bin/sh", "-c"]
+      args:
+        - "python /app/src/main.py"
